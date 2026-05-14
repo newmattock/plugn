@@ -381,9 +381,24 @@ fi`
 
 - need to check if cron is running or not 
 - first time running dev server, need to wait for mysql to be ready, then only start the main container 
- 
 
- mysql --host=plugn-main-latest-cluster.cluster-c8mekjvvbygf.eu-west-2.rds.amazonaws.com --user=yo3an --password=iamyo3an yo3an
+## Production database access
+
+Use deployment secrets for production database access. Do not commit live
+database hosts, usernames, passwords, database names, or backup bucket names to
+this file.
+
+```bash
+export MYSQL_HOST="set-from-secret-manager"
+export MYSQL_USER="set-from-secret-manager"
+export MYSQL_PASSWORD="set-from-secret-manager"
+export MYSQL_DATABASE="set-from-secret-manager"
+
+MYSQL_PWD="$MYSQL_PASSWORD" mysql \
+  --host="$MYSQL_HOST" \
+  --user="$MYSQL_USER" \
+  "$MYSQL_DATABASE"
+```
  
  ## to generate API 
 
@@ -399,12 +414,30 @@ todo
 - add details for passing token 
 - warning in doc generation command
 
-# db backup 
+# db backup
 
-- mysqldump --host=plugn-main-latest-cluster.cluster-c8mekjvvbygf.eu-west-2.rds.amazonaws.com --user=yo3an --password=iamyo3an yo3an | gzip > backup.sql.gz
-- aws s3 cp ./backup.sql.gz s3://plugn-public-anyone-can-upload-24hr-expiry/backups/backup.sql.gz
+Set the database and S3 destination from the deployment secret manager before
+running a backup:
+
+```bash
+export MYSQL_HOST="set-from-secret-manager"
+export MYSQL_USER="set-from-secret-manager"
+export MYSQL_PASSWORD="set-from-secret-manager"
+export MYSQL_DATABASE="set-from-secret-manager"
+export BACKUP_S3_URI="s3://set-from-secret-manager/backups"
+
+backup_file="backup-$(date +%F-%H%M%S).sql.gz"
+
+MYSQL_PWD="$MYSQL_PASSWORD" mysqldump \
+  --host="$MYSQL_HOST" \
+  --user="$MYSQL_USER" \
+  "$MYSQL_DATABASE" | gzip > "$backup_file"
+
+aws s3 cp "$backup_file" "$BACKUP_S3_URI/$backup_file"
+```
+
 - download from s3 
 
 ## to install aws 
 
-- sudo snap install aws-cli --classic 
+- sudo snap install aws-cli --classic
