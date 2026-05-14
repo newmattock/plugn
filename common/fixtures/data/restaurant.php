@@ -27,7 +27,7 @@ return [
         'merchant_id' => 1,
         'operator_id' => 1,
         'live_api_key' => 'b81122499a182f5e0170358e55a7a6a8',
-        'test_api_key' => 'sk_test_XKokBfNWv6FIYuTMg5sLPjhJ',//sk_test_p07NquMX4HgwLT8mycdJnZv5
+        'test_api_key' => 'demo_payment_secret_key',
         'business_type' => null,
         'vendor_sector' => 'quaerat',
         'license_number' => 'in',
@@ -72,7 +72,7 @@ return [
         'schedule_interval' => 1,
         'mashkor_branch_id' => 'b4e1e4b61fba22f15eb6c1440f7b7329',
         'live_public_key' => 'e600293b502f7f67451bbc886ac2e58f',
-        'test_public_key' => 'pk_test_EtHFV4BuPQokJT6jiROls87Y',
+        'test_public_key' => 'demo_payment_public_key',
         'site_id' => 1,
         'company_name' => 'Bednar, Wehner and Huels',
         'is_tap_enable' => 1,
